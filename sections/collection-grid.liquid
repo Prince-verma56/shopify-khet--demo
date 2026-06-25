@@ -1,0 +1,204 @@
+{% schema %}
+{
+  "name": "Collection Grid",
+  "settings": [
+    {
+      "type": "text",
+      "id": "section_title",
+      "label": "Section Title",
+      "default": "The Collection"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "product",
+      "name": "Product Card",
+      "limit": 4,
+      "settings": [
+        {
+          "type": "text",
+          "id": "image_url",
+          "label": "Image URL"
+        },
+        {
+          "type": "text",
+          "id": "product_title",
+          "label": "Product Title"
+        },
+        {
+          "type": "text",
+          "id": "product_subtitle",
+          "label": "Product Subtitle"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Collection Liquid Grid"
+    }
+  ]
+}
+{% endschema %}
+
+<!-- INLINE SVG FILTER FOR LIQUID HOVER -->
+<svg class="liquid-filter-svg" xmlns="http://www.w3.org/2000/svg" style="display: none;">
+  <filter id="liquid-filter">
+    <feTurbulence type="fractalNoise" baseFrequency="0.0" numOctaves="3" result="noise" id="turb" />
+    <feDisplacementMap in="SourceGraphic" in2="noise" scale="0" xChannelSelector="R" yChannelSelector="G" id="disp" />
+  </filter>
+</svg>
+
+<section class="khet-collection-grid" id="collection">
+  <div class="container">
+    <div class="section-header">
+      <h2 class="section-title">{{ section.settings.section_title | default: 'The Collection' }}</h2>
+    </div>
+
+    <div class="grid-wrapper">
+      {% for block in section.blocks %}
+      <a href="#" class="product-card" data-hover-target>
+        <div class="product-image-wrapper">
+          <img 
+            src="{{ block.settings.image_url | default: 'https://images.unsplash.com/photo-1594035910387-fea47794261f?q=80&w=800&auto=format&fit=crop' }}" 
+            alt="{{ block.settings.product_title }}" 
+            class="liquid-image"
+          >
+        </div>
+        <div class="product-info">
+          <h3 class="product-title">{{ block.settings.product_title | default: 'Signature Ittar' }}</h3>
+          <span class="product-subtitle">{{ block.settings.product_subtitle | default: '50ml Parfum' }}</span>
+        </div>
+      </a>
+      {% else %}
+      <!-- Fallbacks for local dev -->
+      <a href="#" class="product-card" data-hover-target>
+        <div class="product-image-wrapper">
+          <img src="https://images.unsplash.com/photo-1594035910387-fea47794261f?q=80&w=800&auto=format&fit=crop" class="liquid-image">
+        </div>
+        <div class="product-info">
+          <h3 class="product-title">Kala Khus</h3>
+          <span class="product-subtitle">Earth & Vetiver Essence</span>
+        </div>
+      </a>
+      <a href="#" class="product-card" data-hover-target>
+        <div class="product-image-wrapper">
+          <img src="https://images.unsplash.com/photo-1588405748880-12d1d2a59f75?q=80&w=800&auto=format&fit=crop" class="liquid-image">
+        </div>
+        <div class="product-info">
+          <h3 class="product-title">Rooh Gulab</h3>
+          <span class="product-subtitle">Damask Rose</span>
+        </div>
+      </a>
+      <a href="#" class="product-card" data-hover-target>
+        <div class="product-image-wrapper">
+          <img src="https://images.unsplash.com/photo-1616604847423-a15d9cf281a1?q=80&w=800&auto=format&fit=crop" class="liquid-image">
+        </div>
+        <div class="product-info">
+          <h3 class="product-title">Oud Midnight</h3>
+          <span class="product-subtitle">Smoky Aquilaria Resin</span>
+        </div>
+      </a>
+      <a href="#" class="product-card" data-hover-target>
+        <div class="product-image-wrapper">
+          <img src="https://images.unsplash.com/photo-1629891789433-28eb6119fb83?q=80&w=800&auto=format&fit=crop" class="liquid-image">
+        </div>
+        <div class="product-info">
+          <h3 class="product-title">Jasmine Dew</h3>
+          <span class="product-subtitle">Night-Blooming Sambac</span>
+        </div>
+      </a>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<style>
+  .khet-collection-grid {
+    background-color: #0A0604;
+    padding: 8rem 0;
+    color: #F2EBD9;
+  }
+
+  .container {
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: 0 2rem;
+  }
+
+  .section-header {
+    margin-bottom: 4rem;
+    text-align: center;
+  }
+
+  .section-title {
+    font-family: var(--font-heading, 'Cormorant Garamond', serif);
+    font-size: 3.5rem;
+    font-weight: 300;
+    text-transform: uppercase;
+    color: #C9A84C;
+  }
+
+  .grid-wrapper {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 4rem;
+  }
+
+  @media (max-width: 768px) {
+    .grid-wrapper {
+      grid-template-columns: 1fr;
+      gap: 2rem;
+    }
+  }
+
+  .product-card {
+    display: flex;
+    flex-direction: column;
+    text-decoration: none;
+    color: inherit;
+    group: hover;
+  }
+
+  .product-image-wrapper {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 4/5;
+    overflow: hidden;
+    background: #111;
+  }
+
+  .liquid-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+    filter: url(#liquid-filter); /* Applies the SVG filter */
+  }
+
+  .product-card:hover .liquid-image {
+    transform: scale(1.05);
+  }
+
+  .product-info {
+    margin-top: 1.5rem;
+    text-align: center;
+  }
+
+  .product-title {
+    font-family: var(--font-heading, 'Cormorant Garamond', serif);
+    font-size: 2rem;
+    font-weight: 400;
+    margin: 0;
+  }
+
+  .product-subtitle {
+    font-family: var(--font-body, 'Inter', sans-serif);
+    font-size: 0.8rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: #C9A84C;
+    margin-top: 0.5rem;
+    display: block;
+  }
+</style>

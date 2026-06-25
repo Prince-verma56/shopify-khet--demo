@@ -1,0 +1,1388 @@
+<!doctype html>
+<html class="no-js" lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#0A0604">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&family=Inter:wght@400;500&display=swap"
+    rel="stylesheet">
+
+  <title>Khet Cinematic Preview</title>
+  <link rel="stylesheet" href="./assets/theme.css">
+
+  <style>
+    body,
+    html {
+      margin: 0;
+      padding: 0;
+      background-color: #0A0604;
+    }
+
+    /* Header Styles */
+    .site-header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: var(--z-header, 100);
+      padding: 2rem 0;
+      transition: background-color 0.4s ease, backdrop-filter 0.4s ease, padding 0.4s ease;
+      opacity: 0;
+      visibility: hidden;
+    }
+
+    .site-header.scrolled {
+      background-color: rgba(10, 6, 4, 0.95);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      padding: 1rem 0;
+      border-bottom: 1px solid rgba(242, 235, 217, 0.1);
+    }
+
+    .container {
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 0 2rem;
+    }
+
+    .header-container {
+      max-width: 1800px;
+      margin: 0 auto;
+      padding: 0 4%;
+    }
+
+    .header-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .header-logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.5rem;
+      font-style: italic;
+      font-weight: 400;
+      color: #C9A84C;
+      text-decoration: none;
+      line-height: 1;
+    }
+
+    .header-nav {
+      display: none;
+    }
+
+    @media (min-width: 768px) {
+      .header-nav {
+        display: flex;
+        gap: 2.5rem;
+      }
+    }
+
+    .nav-link {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.875rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: #F2EBD9;
+      font-weight: 500;
+      text-decoration: none;
+      position: relative;
+    }
+
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      bottom: -4px;
+      left: 0;
+      width: 100%;
+      height: 1px;
+      background-color: #C9A84C;
+      transform: scaleX(0);
+      transform-origin: right;
+      transition: transform 0.3s ease;
+    }
+
+    .nav-link:hover::after {
+      transform: scaleX(1);
+      transform-origin: left;
+    }
+
+    .header-icons {
+      display: flex;
+      gap: 1.5rem;
+      align-items: center;
+    }
+
+    .icon-link {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #F2EBD9;
+    }
+
+    .icon-link svg {
+      width: 20px;
+      height: 20px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.5;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    /* Sidebar Menu Styles */
+    .menu-toggle {
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 0;
+      z-index: 101; /* Keep above sidebar */
+      position: relative;
+    }
+
+    .hamburger-icon line {
+      transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.4s ease;
+      transform-origin: center;
+    }
+    
+    .menu-open .hamburger-icon line:nth-child(1) {
+      transform: translateY(6px) rotate(45deg);
+    }
+    .menu-open .hamburger-icon line:nth-child(2) {
+      opacity: 0;
+    }
+    .menu-open .hamburger-icon line:nth-child(3) {
+      transform: translateY(-6px) rotate(-45deg);
+    }
+
+    .menu-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100vh;
+      background: rgba(10, 6, 4, 0.6);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      z-index: 98; /* Below sidebar and header */
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.4s ease, visibility 0.4s ease;
+    }
+    
+    .menu-overlay.active {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .sidebar-menu {
+      position: fixed;
+      top: 0;
+      right: 0;
+      width: 100%;
+      max-width: 550px;
+      height: 100vh;
+      background-color: #0A0604;
+      z-index: 99; /* Below header */
+      padding: 10rem 3rem 4rem 3rem;
+      transform: translateX(100%);
+      display: flex;
+      flex-direction: column;
+      border-left: 1px solid rgba(201, 168, 76, 0.1);
+    }
+    
+    .sidebar-inner {
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+      justify-content: space-between;
+    }
+
+    .sidebar-nav {
+      display: flex;
+      flex-direction: column;
+      gap: 3rem;
+      align-items: flex-start; /* Prevents links from stretching full width */
+    }
+
+    .sidebar-link {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2.5rem, 6vw, 3.2rem);
+      white-space: nowrap;
+      color: #F2EBD9;
+      text-decoration: none;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      line-height: 1;
+      display: inline-flex;
+      position: relative;
+      padding-bottom: 5px;
+      transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1), color 0.4s ease;
+      transform-origin: left center;
+    }
+
+    .sidebar-link .split-line {
+      overflow: hidden; /* This masks the characters during reveal instead of clip-path */
+    }
+
+    .sidebar-link::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background-color: #C9A84C;
+      transition: width 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .sidebar-link:hover::after {
+      width: 100%;
+    }
+
+    .sidebar-link:hover {
+      color: #C9A84C;
+      transform: scale(1.05); /* zoom effect */
+    }
+
+    .sidebar-secondary {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      margin-top: 4rem;
+      margin-bottom: auto;
+    }
+
+    .secondary-link {
+      font-family: 'Inter', sans-serif;
+      font-size: 1rem;
+      color: rgba(242, 235, 217, 0.6);
+      text-decoration: none;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      transition: color 0.3s ease;
+      opacity: 0; /* for animation */
+      transform: translateY(10px);
+    }
+
+    .secondary-link:hover {
+      color: #F2EBD9;
+    }
+
+    .sidebar-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      padding-top: 2rem;
+      border-top: 1px solid rgba(242, 235, 217, 0.1);
+      opacity: 0; /* for animation */
+    }
+
+    .sidebar-address {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.8rem;
+      color: rgba(242, 235, 217, 0.5);
+      line-height: 1.5;
+      margin: 0;
+    }
+
+    .sidebar-socials {
+      display: flex;
+      gap: 1.5rem;
+    }
+
+    .sidebar-socials a {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.8rem;
+      color: #F2EBD9;
+      text-decoration: none;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      transition: color 0.3s ease;
+    }
+    
+    .sidebar-socials a:hover {
+      color: #C9A84C;
+    }
+  </style>
+</head>
+
+<body>
+  <!-- HEADER -->
+  <header class="site-header" id="SiteHeader">
+    <div class="header-container">
+      <div class="header-inner">
+        <a href="/" class="header-logo">khet</a>
+
+        <div class="header-icons">
+          <a href="#" class="icon-link"><svg viewBox="0 0 24 24">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg></a>
+          <a href="#" class="icon-link"><svg viewBox="0 0 24 24">
+              <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+              <circle cx="12" cy="7" r="4"></circle>
+            </svg></a>
+          <a href="#" class="icon-link"><svg viewBox="0 0 24 24">
+              <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+              <line x1="3" y1="6" x2="21" y2="6"></line>
+              <path d="M16 10a4 4 0 0 1-8 0"></path>
+            </svg></a>
+          <button class="icon-link menu-toggle" aria-label="Toggle Menu">
+            <svg class="hamburger-icon" viewBox="0 0 24 24">
+              <line x1="4" y1="6" x2="20" y2="6"></line>
+              <line x1="4" y1="12" x2="20" y2="12"></line>
+              <line x1="4" y1="18" x2="20" y2="18"></line>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- SIDEBAR MENU & OVERLAY -->
+  <div class="menu-overlay"></div>
+  <aside class="sidebar-menu">
+    <div class="sidebar-inner">
+      <nav class="sidebar-nav">
+        <a href="#collection" class="sidebar-link">Collection</a>
+        <a href="#story" class="sidebar-link">Our Story</a>
+        <a href="#ingredients" class="sidebar-link">Ingredients</a>
+      </nav>
+
+      <div class="sidebar-secondary">
+        <a href="#" class="secondary-link">About Us</a>
+        <a href="#" class="secondary-link">Journal</a>
+        <a href="#" class="secondary-link">Contact</a>
+      </div>
+
+      <div class="sidebar-footer">
+        <p class="sidebar-address">123 Perfume Dist, Kannauj<br>UP 209725, India</p>
+        <div class="sidebar-socials">
+          <a href="#">IG</a>
+          <a href="#">FB</a>
+          <a href="#">TW</a>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <main id="MainContent" class="content-for-layout focus-none" role="main" tabindex="-1">
+
+    <!-- HERO VIDEO SECTION INJECTED -->
+    <section class="khet-hero-video" id="khet-hero-video">
+      <div class="hero-video-wrapper">
+        <video class="hero-video-element" autoplay muted playsinline src="assets/Sweet Cigerrates.mp4"></video>
+        <div class="hero-overlay"></div>
+      </div>
+      <div class="hero-content-wrapper container">
+        <div class="hero-left-col">
+          <p class="hero-subtitle">CRAFTED IN INDIA</p>
+          <h1 class="hero-main-title">
+            <span class="title-bold">ROOTED</span><br>
+            <span class="title-italic">in Culture</span>
+          </h1>
+          <p class="hero-description">Artisanal attar blends inspired by tradition, nature and time-honored
+            craftsmanship.</p>
+
+          <a href="#collection" class="hero-cta-btn">
+            <div class="cta-icon">
+              <svg viewBox="0 0 24 24">
+                <path d="M5 12h14M12 5l7 7-7 7" stroke="currentColor" fill="none" stroke-width="1.5"
+                  stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </div>
+            <span class="cta-text">DISCOVER COLLECTION</span>
+          </a>
+        </div>
+
+        <div class="hero-right-col">
+          <div class="feature-item">
+            <div class="feature-icon">
+              <!-- Leaf/Botanical icon -->
+              <svg viewBox="0 0 24 24">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" stroke="currentColor" fill="none"
+                  stroke-width="1.5" stroke-linejoin="round" />
+              </svg>
+            </div>
+            <div class="feature-text">
+              <h3 class="feature-title">NATURAL INGREDIENTS</h3>
+              <p class="feature-desc">Handpicked botanicals and pure essential oils.</p>
+            </div>
+          </div>
+          <div class="feature-line"></div>
+          <div class="feature-item">
+            <div class="feature-icon">
+              <!-- Drop icon -->
+              <svg viewBox="0 0 24 24">
+                <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z" stroke="currentColor" fill="none" stroke-width="1.5"
+                  stroke-linejoin="round" />
+              </svg>
+            </div>
+            <div class="feature-text">
+              <h3 class="feature-title">LONG LASTING</h3>
+              <p class="feature-desc">Concentrated blends crafted to stay with you.</p>
+            </div>
+          </div>
+          <div class="feature-line"></div>
+          <div class="feature-item">
+            <div class="feature-icon">
+              <!-- Bottle icon -->
+              <svg viewBox="0 0 24 24">
+                <path d="M10 2v4M14 2v4M7 8h10M6 22V8h12v14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2z" stroke="currentColor"
+                  fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </div>
+            <div class="feature-text">
+              <h3 class="feature-title">ARTISANAL CRAFT</h3>
+              <p class="feature-desc">Small batch distillation by traditional artisans.</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- COLLECTION GRID INJECTED -->
+    <!-- INLINE SVG FILTER FOR LIQUID HOVER -->
+    <svg class="liquid-filter-svg" xmlns="http://www.w3.org/2000/svg" style="display: none;">
+      <filter id="liquid-filter">
+        <feTurbulence type="fractalNoise" baseFrequency="0.0" numOctaves="3" result="noise" id="turb" />
+        <feDisplacementMap in="SourceGraphic" in2="noise" scale="0" xChannelSelector="R" yChannelSelector="G"
+          id="disp" />
+      </filter>
+    </svg>
+    <section class="khet-collection-grid" id="collection">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title">The Collection</h2>
+        </div>
+        <div class="grid-wrapper">
+          <a href="#" class="product-card" data-hover-target>
+            <div class="product-image-wrapper">
+              <img src="https://cdn.shopify.com/s/files/1/0890/6027/8306/files/Left_1_portrait.png?v=1782345207"
+                class="liquid-image">
+            </div>
+            <div class="product-info">
+              <h3 class="product-title">Kala Khus</h3>
+              <span class="product-subtitle">Earth & Vetiver</span>
+            </div>
+          </a>
+          <a href="#" class="product-card" data-hover-target>
+            <div class="product-image-wrapper">
+              <img src="https://cdn.shopify.com/s/files/1/0890/6027/8306/files/Right_1_portrait.png?v=1782345391"
+                class="liquid-image">
+            </div>
+            <div class="product-info">
+              <h3 class="product-title">Rooh Gulab</h3>
+              <span class="product-subtitle">Damask Rose</span>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- BRAND STORY INJECTED -->
+    <section class="khet-brand-story" id="story">
+      <div class="story-split-container">
+        <div class="story-media-column">
+          <div class="story-media-wrapper" id="story-pinned-media">
+            <!-- 3 images mapped to the 3 text blocks. Upload these to Shopify Files/Assets later -->
+            <img class="story-media-image active"
+              src="https://cdn.shopify.com/s/files/1/0890/6027/8306/files/3706ad62-395d-4553-8de5-763c4f412a00.png?v=1782344514"
+              alt="The Ritual">
+            <img class="story-media-image"
+              src="https://cdn.shopify.com/s/files/1/0890/6027/8306/files/cb67bad2-4907-430e-931c-04d36db4a11f.png?v=1782344615"
+              alt="The Extraction">
+            <img class="story-media-image"
+              src="https://cdn.shopify.com/s/files/1/0890/6027/8306/files/78828612-74f0-49ec-8ecd-a484c201b29c.png?v=1782344891"
+              alt="The Aging">
+          </div>
+        </div>
+        <div class="story-text-column">
+          <div class="story-text-block">
+            <h3 class="story-heading">The Ritual</h3>
+            <p class="story-paragraph">In the heart of Kannauj, the perfume capital of India, ancient traditions meet
+              modern luxury. Our process begins before dawn.</p>
+          </div>
+          <div class="story-text-block">
+            <h3 class="story-heading">The Extraction</h3>
+            <p class="story-paragraph">Using copper degs over wood fires, the essence is coaxed from nature. This
+              age-old hydro-distillation captures the true soul of the ingredients.</p>
+          </div>
+          <div class="story-text-block">
+            <h3 class="story-heading">The Aging</h3>
+            <p class="story-paragraph">Matured in camel skin bottles, the ittar develops its deep, complex character. It
+              breathes, it evolves, deeply personal.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MARQUEE INGREDIENTS INJECTED -->
+    <section class="khet-marquee-ingredients" id="ingredients">
+      <div class="marquee-header container">
+        <h2 class="marquee-title">Raw Elements</h2>
+      </div>
+      <div class="marquee-scroll-container">
+        <div class="marquee-track">
+          <div class="ingredient-card">
+            <div class="ingredient-image-wrapper" data-hover-target>
+              <img class="liquid-image"
+                src="https://images.unsplash.com/photo-1615460549969-36fa19521a4f?q=80&w=800&auto=format&fit=crop">
+            </div>
+            <h3 class="ingredient-name">Agarwood (Oud)</h3>
+          </div>
+          <div class="ingredient-card">
+            <div class="ingredient-image-wrapper" data-hover-target>
+              <img class="liquid-image"
+                src="https://images.unsplash.com/photo-1596431940984-7a0e69b59695?q=80&w=800&auto=format&fit=crop">
+            </div>
+            <h3 class="ingredient-name">Sambac Jasmine</h3>
+          </div>
+          <div class="ingredient-card">
+            <div class="ingredient-image-wrapper" data-hover-target>
+              <img class="liquid-image"
+                src="https://images.unsplash.com/photo-1542289658-007d47265a7f?q=80&w=800&auto=format&fit=crop">
+            </div>
+            <h3 class="ingredient-name">Ruh Khus</h3>
+          </div>
+          <div class="ingredient-card">
+            <div class="ingredient-image-wrapper" data-hover-target>
+              <img class="liquid-image"
+                src="https://images.unsplash.com/photo-1559828456-11f81e370fdf?q=80&w=800&auto=format&fit=crop">
+            </div>
+            <h3 class="ingredient-name">Damask Rose</h3>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CURATED COMBOS INJECTED -->
+    <section class="khet-curated-combos" id="combos">
+      <div class="container">
+        <div class="combos-header">
+          <h2 class="combos-title"><span>CURATED</span> COMBOS</h2>
+        </div>
+        <div class="combos-grid">
+          <!-- Card 1 -->
+          <div class="combo-card">
+            <div class="combo-image-wrapper">
+              <span class="sale-badge">Sale</span>
+              <img src="./assets/story-1.jpg" class="combo-image" alt="Azadi">
+            </div>
+            <div class="combo-info">
+              <h3 class="combo-name">Azadi</h3>
+              <p class="combo-desc">Box of two 50ML</p>
+              <div class="combo-price">
+                <span class="price-current">Rs. 4,501</span>
+                <span class="price-old">Rs. 5,002</span>
+              </div>
+              <button class="combo-btn">Add to cart</button>
+            </div>
+          </div>
+          <!-- Card 2 -->
+          <div class="combo-card">
+            <div class="combo-image-wrapper">
+              <span class="sale-badge">Sale</span>
+              <img src="./assets/story-2.jpg" class="combo-image" alt="Meethi Mirch">
+            </div>
+            <div class="combo-info">
+              <h3 class="combo-name">Meethi Mirch</h3>
+              <p class="combo-desc">Box of two 50ML</p>
+              <div class="combo-price">
+                <span class="price-current">Rs. 4,501</span>
+                <span class="price-old">Rs. 5,002</span>
+              </div>
+              <button class="combo-btn">Add to cart</button>
+            </div>
+          </div>
+          <!-- Card 3 -->
+          <div class="combo-card">
+            <div class="combo-image-wrapper">
+              <span class="sale-badge">Sale</span>
+              <img src="./assets/story-3.jpg" class="combo-image" alt="Pati Patni aur Perfume">
+            </div>
+            <div class="combo-info">
+              <h3 class="combo-name">Pati Patni aur Perfume</h3>
+              <p class="combo-desc">Box of two 50ML</p>
+              <div class="combo-price">
+                <span class="price-current">Rs. 4,501</span>
+                <span class="price-old">Rs. 5,002</span>
+              </div>
+              <button class="combo-btn">Add to cart</button>
+            </div>
+          </div>
+          <!-- Card 4 -->
+          <div class="combo-card">
+            <div class="combo-image-wrapper">
+              <span class="sale-badge">Sale</span>
+              <img src="./assets/story-1.jpg" class="combo-image" alt="Chausar">
+            </div>
+            <div class="combo-info">
+              <h3 class="combo-name">Chausar</h3>
+              <p class="combo-desc">Box of four 50ML</p>
+              <div class="combo-price">
+                <span class="price-current">Rs. 8,901</span>
+                <span class="price-old">Rs. 10,004</span>
+              </div>
+              <button class="combo-btn">Add to cart</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER INJECTED -->
+  <footer class="khet-footer">
+    <div class="container footer-inner">
+      <div class="footer-left">
+        <h2 class="footer-logo">khet</h2>
+        <p class="footer-tagline">Pure Ittar Essence<br>Crafted in Kannauj.</p>
+      </div>
+    </div>
+    <div class="footer-bottom container">
+      <p>&copy; 2024 Khet Fragrances.</p>
+    </div>
+  </footer>
+
+  <!-- CSS Injections from sections (for standalone HTML rendering) -->
+  <style>
+    /* Hero CSS */
+    .khet-hero-video {
+      position: relative;
+      width: 100%;
+      height: 100vh;
+      overflow: hidden;
+      background: #0A0604;
+    }
+
+    .khet-preloader {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-color: #0A0604;
+      z-index: 9999;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #F2EBD9;
+    }
+
+    .preloader-counter {
+      font-size: 5rem;
+      font-weight: 300;
+      font-family: 'Cormorant Garamond', serif;
+    }
+
+    .preloader-text {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.3em;
+      opacity: 0.7;
+      margin-top: 1rem;
+    }
+
+    .hero-video-wrapper {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 1;
+    }
+
+    .hero-video-element {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+
+      transform-origin: center center;
+    }
+
+    .hero-overlay {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(to bottom, rgba(10, 6, 4, 0.05) 0%, rgba(10, 6, 4, 0.6) 100%);
+      /* Reduced opacity for better video quality */
+    }
+
+    .hero-content-wrapper {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 100%;
+      z-index: 2;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      padding: 12rem 4% 0 4%;
+      /* Moved content back down slightly */
+      opacity: 0;
+      visibility: hidden;
+      max-width: 1800px;
+      /* Expand max width for huge screens */
+      margin: 0 auto;
+    }
+
+    .hero-left-col {
+      max-width: 400px;
+      /* Reduced width */
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      /* Tighter gap */
+    }
+
+    .hero-subtitle {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.75rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: rgba(242, 235, 217, 0.7);
+      margin: 0;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .hero-subtitle::after {
+      content: '';
+      display: block;
+      width: 40px;
+      height: 1px;
+      background-color: rgba(242, 235, 217, 0.3);
+    }
+
+    .hero-main-title {
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      line-height: 1;
+    }
+
+    .title-bold {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2.5rem, 4vw, 5rem);
+      /* Smaller text */
+      color: #F2EBD9;
+      font-weight: 400;
+      letter-spacing: 0.05em;
+    }
+
+    .title-italic {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2.5rem, 4vw, 5rem);
+      /* Smaller text */
+      color: #C9A84C;
+      font-weight: 300;
+      font-style: italic;
+      margin-top: -0.2em;
+    }
+
+    .hero-description {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.85rem;
+      /* Smaller description */
+      line-height: 1.5;
+      color: rgba(242, 235, 217, 0.8);
+      max-width: 320px;
+      /* Reduced width */
+      margin: 0.5rem 0 0 0;
+    }
+
+    .hero-cta-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 1.5rem;
+      text-decoration: none;
+      color: #F2EBD9;
+      margin-top: 1rem;
+      padding: 0.5rem 2rem 0.5rem 0.5rem;
+      border: 1px solid rgba(242, 235, 217, 0.15);
+      border-radius: 50px;
+      transition: all 0.3s ease;
+      align-self: flex-start;
+    }
+
+    .hero-cta-btn:hover {
+      opacity: 0.8;
+    }
+
+    .cta-icon {
+      width: 50px;
+      height: 50px;
+      border: 1px solid rgba(201, 168, 76, 0.5);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #C9A84C;
+      transition: all 0.3s ease;
+    }
+
+    .hero-cta-btn:hover .cta-icon {
+      border-color: #C9A84C;
+      transform: translateX(5px);
+    }
+
+    .cta-icon svg {
+      width: 20px;
+      height: 20px;
+    }
+
+    .cta-text {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.75rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      font-weight: 500;
+      position: relative;
+    }
+
+    /* Hero Right Column */
+    .hero-right-col {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+      /* Tighter gap */
+      max-width: 300px;
+      /* Reduced width */
+      margin-top: 2rem;
+    }
+
+    .feature-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 1.5rem;
+    }
+
+    .feature-icon {
+      width: 44px;
+      height: 44px;
+      border: 1px solid rgba(201, 168, 76, 0.4);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #C9A84C;
+      flex-shrink: 0;
+    }
+
+    .feature-icon svg {
+      width: 20px;
+      height: 20px;
+    }
+
+    .feature-text {
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+    }
+
+    .feature-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 0.85rem;
+      /* Smaller text */
+      color: #F2EBD9;
+      margin: 0;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      font-weight: 400;
+    }
+
+    .feature-desc {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.7rem;
+      /* Smaller text */
+      line-height: 1.4;
+      color: rgba(242, 235, 217, 0.6);
+      margin: 0;
+    }
+
+    .feature-line {
+      width: 100%;
+      height: 1px;
+      background: linear-gradient(to right, rgba(201, 168, 76, 0.2), transparent);
+    }
+
+    /* Slider Indicator */
+    .hero-slider-indicator {
+      position: absolute;
+      bottom: 3rem;
+      left: 2rem;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.75rem;
+      color: #F2EBD9;
+      font-weight: 500;
+    }
+
+    .slider-line {
+      width: 60px;
+      height: 2px;
+      background-color: rgba(242, 235, 217, 0.2);
+      position: relative;
+    }
+
+    .slider-progress {
+      position: absolute;
+      left: 0;
+      top: 0;
+      height: 100%;
+      width: 20%;
+      background-color: #F2EBD9;
+    }
+
+    @media (max-width: 1024px) {
+      .hero-content-wrapper {
+        flex-direction: column;
+        justify-content: center;
+        align-items: flex-start;
+        gap: 3rem;
+        padding-top: 8rem;
+      }
+
+      .hero-right-col {
+        display: none;
+      }
+    }
+
+    /* Collection CSS */
+    .khet-collection-grid {
+      background-color: #0A0604;
+      padding: 8rem 0;
+      color: #F2EBD9;
+    }
+
+    .section-header {
+      margin-bottom: 4rem;
+      text-align: center;
+    }
+
+    .section-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 3.5rem;
+      font-weight: 300;
+      text-transform: uppercase;
+      color: #C9A84C;
+    }
+
+    .grid-wrapper {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 4rem;
+    }
+
+    .product-card {
+      display: flex;
+      flex-direction: column;
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .product-image-wrapper {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4/5;
+      overflow: hidden;
+      background: #111;
+    }
+
+    .liquid-image {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.6s ease;
+      filter: url(#liquid-filter);
+    }
+
+    .product-card:hover .liquid-image,
+    .ingredient-image-wrapper:hover .liquid-image {
+      transform: scale(1.05);
+    }
+
+    .product-info {
+      margin-top: 1.5rem;
+      text-align: center;
+    }
+
+    .product-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2rem;
+      margin: 0;
+    }
+
+    .product-subtitle {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.8rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: #C9A84C;
+      margin-top: 0.5rem;
+      display: block;
+    }
+
+    /* Brand Story CSS */
+    .khet-brand-story {
+      background-color: #0A0604;
+      color: #F2EBD9;
+      position: relative;
+      padding-top: 8rem;
+      padding-bottom: 8rem;
+    }
+
+    .story-split-container {
+      display: flex;
+      max-width: 1440px;
+      margin: 0 auto;
+      position: relative;
+    }
+
+    .story-media-column {
+      width: 50%;
+      padding: 0 4rem;
+      position: relative;
+    }
+
+    .story-media-wrapper {
+      width: 100%;
+      height: 60vh;
+      border-radius: 12px;
+      overflow: hidden;
+      position: sticky;
+      top: 20vh;
+    }
+
+    .story-media-image {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      position: absolute;
+      top: 0;
+      left: 0;
+      opacity: 0;
+      transition: opacity 1.2s cubic-bezier(0.4, 0, 0.2, 1), transform 1.2s cubic-bezier(0.4, 0, 0.2, 1);
+      transform: scale(1.05);
+    }
+
+    .story-media-image.active {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    .story-text-column {
+      width: 50%;
+      padding: 0 4rem;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .story-text-block {
+      max-width: 480px;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .story-heading {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 3rem;
+      color: #C9A84C;
+      margin-bottom: 1.5rem;
+      font-weight: 300;
+    }
+
+    .story-paragraph {
+      font-family: 'Inter', sans-serif;
+      font-size: 1.125rem;
+      line-height: 1.8;
+      color: #F2EBD9;
+    }
+
+    /* Marquee CSS */
+    .khet-marquee-ingredients {
+      background-color: #0A0604;
+      color: #F2EBD9;
+      padding: 8rem 0;
+      overflow: hidden;
+    }
+
+    .marquee-header {
+      margin-bottom: 4rem;
+    }
+
+    .marquee-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 3rem;
+      font-weight: 300;
+      color: #C9A84C;
+      text-transform: uppercase;
+    }
+
+    .marquee-track {
+      display: flex;
+      gap: 4rem;
+      padding: 0 4rem;
+      width: max-content;
+    }
+
+    .ingredient-card {
+      width: 400px;
+      flex-shrink: 0;
+    }
+
+    .ingredient-image-wrapper {
+      width: 100%;
+      aspect-ratio: 3/4;
+      overflow: hidden;
+      margin-bottom: 1.5rem;
+      background: #111;
+    }
+
+    .ingredient-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2rem;
+      font-weight: 400;
+      margin-bottom: 0.5rem;
+    }
+
+    /* Footer CSS */
+    .khet-footer {
+      background-color: #050302;
+      color: #F2EBD9;
+      padding: 6rem 0 2rem;
+      border-top: 1px solid rgba(242, 235, 217, 0.1);
+    }
+
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 6rem;
+      flex-wrap: wrap;
+      gap: 4rem;
+    }
+
+    .footer-logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 4rem;
+      font-style: italic;
+      font-weight: 300;
+      color: #C9A84C;
+      line-height: 1;
+      margin: 0 0 1rem 0;
+    }
+
+    .footer-tagline {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.875rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: rgba(242, 235, 217, 0.5);
+    }
+
+    .footer-bottom {
+      text-align: center;
+      border-top: 1px solid rgba(242, 235, 217, 0.1);
+      padding-top: 2rem;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.75rem;
+      color: rgba(242, 235, 217, 0.3);
+    }
+
+    /* Curated Combos CSS */
+    .khet-curated-combos {
+      background-color: #0A0604;
+      color: #F2EBD9;
+      padding: 8rem 0;
+      border-top: 1px solid rgba(201, 168, 76, 0.1);
+    }
+
+    .combos-header {
+      text-align: center;
+      margin-bottom: 4rem;
+    }
+
+    .combos-title {
+      font-family: 'Inter', sans-serif;
+      font-size: clamp(2rem, 5vw, 3rem);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin: 0;
+      color: #F2EBD9;
+    }
+    
+    .combos-title span {
+      color: #C9A84C;
+    }
+
+    .combos-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1.5rem;
+    }
+
+    .combo-card {
+      background: #0D0806;
+      border: 1px solid rgba(242, 235, 217, 0.05);
+      border-radius: 4px;
+      overflow: hidden;
+      transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1), border-color 0.4s ease;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .combo-card:hover {
+      border-color: rgba(201, 168, 76, 0.4);
+      transform: translateY(-8px);
+    }
+
+    .combo-image-wrapper {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      overflow: hidden;
+    }
+
+    .combo-image {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .combo-card:hover .combo-image {
+      transform: scale(1.08);
+    }
+
+    .sale-badge {
+      position: absolute;
+      top: 1rem;
+      right: 1rem;
+      background: #F2EBD9;
+      color: #0A0604;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.7rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      padding: 0.3rem 0.6rem;
+      border-radius: 2px;
+      z-index: 2;
+    }
+
+    .combo-info {
+      padding: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      flex-grow: 1;
+    }
+
+    .combo-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.5rem;
+      margin: 0 0 0.2rem 0;
+      color: #F2EBD9;
+    }
+
+    .combo-desc {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.75rem;
+      color: rgba(242, 235, 217, 0.6);
+      margin: 0 0 1.5rem 0;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .combo-price {
+      margin-bottom: 1.5rem;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.9rem;
+      display: flex;
+      gap: 0.5rem;
+      align-items: center;
+    }
+
+    .price-current {
+      color: #F2EBD9;
+      font-weight: 600;
+    }
+
+    .price-old {
+      color: rgba(242, 235, 217, 0.4);
+      text-decoration: line-through;
+      font-size: 0.8rem;
+    }
+
+    .combo-btn {
+      width: 100%;
+      padding: 1rem;
+      background: transparent;
+      border: 1px solid rgba(242, 235, 217, 0.2);
+      color: #F2EBD9;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.8rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      cursor: pointer;
+      transition: background 0.4s ease, color 0.4s ease, border-color 0.4s ease;
+      margin-top: auto;
+    }
+
+    .combo-btn:hover {
+      background: #C9A84C;
+      color: #0A0604;
+      border-color: #C9A84C;
+    }
+
+    @media (max-width: 1200px) {
+      .combos-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+    
+    @media (max-width: 600px) {
+      .combos-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+
+  <!-- External Libraries -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/gh/studio-freight/lenis@1.0.19/bundled/lenis.min.js" defer></script>
+  <script src="https://unpkg.com/split-type" defer></script>
+
+  <!-- SplitType CSS mask -->
+  <style>
+    .split-line {
+      overflow: hidden;
+    }
+  </style>
+
+  <!-- Theme Scripts -->
+  <script src="./assets/theme.js" defer></script>
+</body>
+
+</html>

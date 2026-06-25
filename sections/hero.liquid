@@ -1,0 +1,139 @@
+<style>
+  #KhetHeroStage-{{ section.id }} {
+    position: relative;
+    width: 100%;
+    height: 100vh;
+    overflow: hidden;
+    background-color: {{ section.settings.bg_color }};
+  }
+
+  .hero-webgl-canvas {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+  }
+
+  .hero-interface-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: var(--space-lg) var(--space-md);
+    pointer-events: none;
+  }
+
+  .interactive-element {
+    pointer-events: auto;
+  }
+
+  .hero-title-container {
+    margin-top: 20vh;
+    max-width: 600px;
+  }
+
+  .fragrance-title {
+    font-family: var(--font-heading);
+    font-size: clamp(3rem, 8vw, 7rem);
+    color: var(--color-cream);
+    line-height: 0.9;
+    text-transform: uppercase;
+    margin: 0;
+  }
+
+  .fragrance-meta {
+    font-family: var(--font-body);
+    font-size: 0.875rem;
+    color: var(--color-gold);
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    display: block;
+    margin-bottom: var(--space-sm);
+  }
+
+  .hero-controls-wrapper {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    width: 100%;
+  }
+
+  .nav-arrows-group {
+    display: flex;
+    gap: var(--space-sm);
+  }
+
+  .arrow-trigger {
+    background: transparent;
+    border: 1px solid rgba(242, 235, 217, 0.2);
+    color: var(--color-cream);
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .arrow-trigger:hover {
+    border-color: var(--color-gold);
+    color: var(--color-gold);
+    transform: scale(1.05);
+  }
+
+  .slide-pagination-counter {
+    font-family: var(--font-accent);
+    font-size: 1.25rem;
+    color: var(--color-cream);
+  }
+</style>
+
+<section id=\"KhetHeroStage-{{ section.id }}\" data-section-type=\"hero-3d-stage\">
+  <canvas id=\"hero-canvas\" class=\"hero-webgl-canvas\"></canvas>
+
+  <div class=\"hero-interface-overlay\">
+    <div class=\"hero-title-container\">
+      <span class=\"fragrance-meta reveal-wrap\"><span class=\"reveal-text data-fragrance-type\">Pure Ittar Essence</span></span>
+      <h1 class=\"fragrance-title reveal-wrap\"><span class=\"reveal-text data-fragrance-name\">Kala Khus</span></h1>
+    </div>
+
+    <div class=\"hero-controls-wrapper\">
+      <div class=\"interactive-element\">
+        <button class=\"btn-primary\" aria-label=\"Explore fragrance profile\">Discover Profile</button>
+      </div>
+
+      <div class=\"hero-controls-navigation interactive-element\">
+        <div class=\"hero-controls-inner\">
+          <div class=\"nav-arrows-group\">
+            <button class=\"arrow-trigger prev-variant-btn\" aria-label=\"Previous variant\">
+              <svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\"><path d=\"M15 19l-7-7 7-7\"/></svg>
+            </button>
+            <button class=\"arrow-trigger next-variant-btn\" aria-label=\"Next variant\">
+              <svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\"><path d=\"M9 5l7 7-7 7\"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+      
+      <div class=\"slide-pagination-counter\">
+        <span id=\"hero-active-index\">01</span><span style=\"opacity:0.3; margin:0 0.5rem;\">/</span>04
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  \"name\": \"Hero Stage 3D\",
+  \"settings\": [
+    {
+      \"type\": \"color\",\n      \"id\": \"bg_color\",\n      \"label\": \"Fallback Background Color\",\n      \"default\": \"#0A0604\"\n    }\n  ],\n  \"presets\": [\n    {\n      \"name\": \"Hero Stage 3D\"\n    }\n  ]\n}\n{% endschema %}

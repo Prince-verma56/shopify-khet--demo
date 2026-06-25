@@ -1,0 +1,141 @@
+{% schema %}
+{
+  "name": "Brand Story",
+  "settings": [
+    {
+      "type": "video",
+      "id": "story_video",
+      "label": "Story Video URL"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Brand Story Split"
+    }
+  ]
+}
+{% endschema %}
+
+<section class="khet-brand-story" id="story">
+  <div class="story-split-container">
+    <!-- LEFT SIDE: Pinned Media -->
+    <div class="story-media-column">
+      <div class="story-media-wrapper" id="story-pinned-media">
+        <video 
+          class="story-video-element liquid-image"
+          autoplay 
+          loop 
+          muted 
+          playsinline 
+          src="{{ section.settings.story_video | default: 'https://cdn.shopify.com/videos/c/o/v/a96245d658c148288ce5fc6a6358fb3b.mp4' }}">
+        </video>
+      </div>
+    </div>
+
+    <!-- RIGHT SIDE: Scrolling Narrative -->
+    <div class="story-text-column">
+      <div class="story-text-block">
+        <h3 class="story-heading">The Ritual</h3>
+        <p class="story-paragraph">In the heart of Kannauj, the perfume capital of India, ancient traditions meet modern luxury. Our process begins before dawn, plucking the rarest blooms while they are still kissed by the morning dew.</p>
+      </div>
+      
+      <div class="story-text-block">
+        <h3 class="story-heading">The Extraction</h3>
+        <p class="story-paragraph">Using copper degs over wood fires, the essence is coaxed from nature. This age-old hydro-distillation captures the true soul of the ingredients, a slow and deliberate art that cannot be rushed.</p>
+      </div>
+
+      <div class="story-text-block">
+        <h3 class="story-heading">The Aging</h3>
+        <p class="story-paragraph">Matured in camel skin bottles, the ittar develops its deep, complex character. It breathes, it evolves, resulting in a fragrance that is deeply personal and intricately woven into your skin.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .khet-brand-story {
+    background-color: #0A0604;
+    color: #F2EBD9;
+    position: relative;
+    padding-top: 8rem;
+    padding-bottom: 8rem;
+  }
+
+  .story-split-container {
+    display: flex;
+    max-width: 1440px;
+    margin: 0 auto;
+    position: relative;
+  }
+
+  .story-media-column {
+    width: 50%;
+    position: relative;
+    padding: 0 4rem;
+  }
+
+  .story-media-wrapper {
+    width: 100%;
+    height: 80vh;
+    border-radius: 4px;
+    overflow: hidden;
+    position: sticky;
+    top: 10vh;
+  }
+
+  .story-video-element {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: url(#liquid-filter); /* Also apply liquid filter if desired */
+  }
+
+  .story-text-column {
+    width: 50%;
+    padding: 10vh 4rem;
+    display: flex;
+    flex-direction: column;
+    gap: 50vh; /* Adds huge scrolling space between text blocks */
+  }
+
+  .story-text-block {
+    max-width: 480px;
+    opacity: 0.2; /* GSAP will animate this */
+    transition: opacity 0.5s ease;
+  }
+
+  .story-heading {
+    font-family: var(--font-heading, 'Cormorant Garamond', serif);
+    font-size: 3rem;
+    font-weight: 300;
+    color: #C9A84C;
+    margin-bottom: 1.5rem;
+  }
+
+  .story-paragraph {
+    font-family: var(--font-body, 'Inter', sans-serif);
+    font-size: 1.125rem;
+    line-height: 1.8;
+    color: #F2EBD9;
+  }
+
+  @media (max-width: 900px) {
+    .story-split-container {
+      flex-direction: column;
+    }
+    .story-media-column {
+      width: 100%;
+      padding: 0 2rem;
+    }
+    .story-media-wrapper {
+      position: relative;
+      top: 0;
+      height: 60vh;
+    }
+    .story-text-column {
+      width: 100%;
+      padding: 4rem 2rem;
+      gap: 4rem;
+    }
+  }
+</style>

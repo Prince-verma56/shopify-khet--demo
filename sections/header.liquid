@@ -1,0 +1,148 @@
+<style>
+  .site-header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: var(--z-header);
+    padding: var(--space-md) 0;
+    transition: all 0.4s ease;
+  }
+  
+  .site-header.scrolled {
+    background-color: rgba(10, 6, 4, 0.95);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    padding: var(--space-sm) 0;
+    border-bottom: 1px solid rgba(242, 235, 217, 0.1);
+  }
+  
+  .header-inner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  
+  .header-logo {
+    font-family: var(--font-heading);
+    font-size: 2.5rem;
+    font-style: italic;
+    font-weight: 400;
+    color: var(--color-gold);
+    text-decoration: none;
+    line-height: 1;
+  }
+  
+  .header-nav {
+    display: none;
+  }
+  
+  @media (min-width: 768px) {
+    .header-nav {
+      display: flex;
+      gap: 2.5rem;
+    }
+  }
+  
+  .nav-link {
+    font-size: 0.875rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    font-weight: 500;
+    position: relative;
+  }
+  
+  .nav-link::after {
+    content: '';
+    position: absolute;
+    bottom: -4px;
+    left: 0;
+    width: 100%;
+    height: 1px;
+    background-color: var(--color-gold);
+    transform: scaleX(0);
+    transform-origin: right;
+    transition: transform 0.3s ease;
+  }
+  
+  .nav-link:hover::after {
+    transform: scaleX(1);
+    transform-origin: left;
+  }
+  
+  .header-icons {
+    display: flex;
+    gap: 1.5rem;
+    align-items: center;
+  }
+  
+  .icon-link {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--color-cream);
+  }
+  
+  .icon-link svg {
+    width: 20px;
+    height: 20px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  
+  .mobile-menu-btn {
+    display: block;
+    background: none;
+    border: none;
+    color: var(--color-cream);
+    cursor: pointer;
+  }
+  
+  @media (min-width: 768px) {
+    .mobile-menu-btn {
+      display: none;
+    }
+  }
+</style>
+
+<header class="site-header" id="SiteHeader">
+  <div class="container">
+    <div class="header-inner">
+      <a href="/" class="header-logo">khet</a>
+      
+      <nav class="header-nav">
+        <a href="#collection" class="nav-link">Collection</a>
+        <a href="#combos" class="nav-link">Combos</a>
+        <a href="#discovery" class="nav-link">Discovery Set</a>
+        <a href="#story" class="nav-link">Our Story</a>
+        <a href="#reviews" class="nav-link">Reviews</a>
+      </nav>
+      
+      <div class="header-icons">
+        <a href="/search" class="icon-link" aria-label="Search">
+          <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+        </a>
+        <a href="/account" class="icon-link" aria-label="Account">
+          <svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+        </a>
+        <a href="/cart" class="icon-link" aria-label="Cart">
+          <svg viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path><line x1="3" y1="6" x2="21" y2="6"></line><path d="M16 10a4 4 0 0 1-8 0"></path></svg>
+        </a>
+        <button class="mobile-menu-btn" aria-label="Menu">
+          <svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" stroke-width="2" fill="none"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+</header>
+
+{% schema %}
+{
+  "name": "Header",
+  "settings": [],
+  "presets": [{"name": "Header"}]
+}
+{% endschema %}

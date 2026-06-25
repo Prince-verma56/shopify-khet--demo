@@ -1,0 +1,140 @@
+{% schema %}
+{
+  "name": "Ingredients Marquee",
+  "settings": [
+    {
+      "type": "text",
+      "id": "marquee_title",
+      "label": "Title",
+      "default": "Raw Elements"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Ingredients Marquee Scroll"
+    }
+  ]
+}
+{% endschema %}
+
+<section class="khet-marquee-ingredients" id="ingredients">
+  <div class="marquee-header container">
+    <h2 class="marquee-title">{{ section.settings.marquee_title | default: 'Raw Elements' }}</h2>
+  </div>
+
+  <div class="marquee-scroll-container">
+    <div class="marquee-track">
+      <!-- Card 1 -->
+      <div class="ingredient-card">
+        <div class="ingredient-image-wrapper" data-hover-target>
+          <img class="liquid-image" src="https://images.unsplash.com/photo-1615460549969-36fa19521a4f?q=80&w=800&auto=format&fit=crop" alt="Oud Wood">
+        </div>
+        <h3 class="ingredient-name">Agarwood (Oud)</h3>
+        <p class="ingredient-desc">Sourced from Assam, presenting a deep, rich, and animalic profile.</p>
+      </div>
+
+      <!-- Card 2 -->
+      <div class="ingredient-card">
+        <div class="ingredient-image-wrapper" data-hover-target>
+          <img class="liquid-image" src="https://images.unsplash.com/photo-1596431940984-7a0e69b59695?q=80&w=800&auto=format&fit=crop" alt="Jasmine">
+        </div>
+        <h3 class="ingredient-name">Sambac Jasmine</h3>
+        <p class="ingredient-desc">Night-blooming white florals handpicked before dawn.</p>
+      </div>
+
+      <!-- Card 3 -->
+      <div class="ingredient-card">
+        <div class="ingredient-image-wrapper" data-hover-target>
+          <img class="liquid-image" src="https://images.unsplash.com/photo-1542289658-007d47265a7f?q=80&w=800&auto=format&fit=crop" alt="Vetiver">
+        </div>
+        <h3 class="ingredient-name">Ruh Khus</h3>
+        <p class="ingredient-desc">Wild vetiver root distilled in traditional copper vessels.</p>
+      </div>
+
+      <!-- Card 4 -->
+      <div class="ingredient-card">
+        <div class="ingredient-image-wrapper" data-hover-target>
+          <img class="liquid-image" src="https://images.unsplash.com/photo-1559828456-11f81e370fdf?q=80&w=800&auto=format&fit=crop" alt="Damask Rose">
+        </div>
+        <h3 class="ingredient-name">Damask Rose</h3>
+        <p class="ingredient-desc">The velvet sweetness of pure Kannauj roses.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .khet-marquee-ingredients {
+    background-color: #0A0604;
+    color: #F2EBD9;
+    padding: 8rem 0;
+    overflow: hidden;
+  }
+
+  .marquee-header {
+    margin-bottom: 4rem;
+  }
+
+  .marquee-title {
+    font-family: var(--font-heading, 'Cormorant Garamond', serif);
+    font-size: 3rem;
+    font-weight: 300;
+    color: #C9A84C;
+    text-transform: uppercase;
+  }
+
+  .marquee-scroll-container {
+    width: 100%;
+    /* We will use GSAP to pin and slide the track horizontally */
+  }
+
+  .marquee-track {
+    display: flex;
+    gap: 4rem;
+    padding: 0 4rem;
+    width: max-content;
+  }
+
+  .ingredient-card {
+    width: 400px;
+    flex-shrink: 0;
+  }
+
+  .ingredient-image-wrapper {
+    width: 100%;
+    aspect-ratio: 3/4;
+    overflow: hidden;
+    margin-bottom: 1.5rem;
+    background: #111;
+  }
+
+  /* Liquid hover utilizes the same SVG filter from collection-grid */
+  .ingredient-card:hover .liquid-image {
+    transform: scale(1.05);
+  }
+
+  .ingredient-name {
+    font-family: var(--font-heading, 'Cormorant Garamond', serif);
+    font-size: 2rem;
+    font-weight: 400;
+    margin-bottom: 0.5rem;
+  }
+
+  .ingredient-desc {
+    font-family: var(--font-body, 'Inter', sans-serif);
+    font-size: 1rem;
+    color: rgba(242, 235, 217, 0.7);
+    line-height: 1.5;
+  }
+
+  @media (max-width: 768px) {
+    .marquee-track {
+      flex-direction: column;
+      width: 100%;
+      padding: 0 2rem;
+    }
+    .ingredient-card {
+      width: 100%;
+    }
+  }
+</style>
